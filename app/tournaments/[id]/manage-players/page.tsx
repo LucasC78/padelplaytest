@@ -11,7 +11,7 @@ import {
   Eye,
 } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
-import AppLayout from "@/app/components/layout/AppLayout";
+import AppLayout from "../../../components/layout/AppLayout";
 
 export default function ManagePlayersPage() {
   const router = useRouter();

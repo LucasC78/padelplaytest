@@ -12,7 +12,7 @@ import {
   X,
   Save,
 } from "lucide-react";
-import AppLayout from "@/app/components/layout/AppLayout";
+import AppLayout from "../components/layout/AppLayout";
 import { useRouter } from "next/navigation";
 
 export default function MyCreatedTournamentsPage() {

@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int    @id @default(autoincrement())
+  name          String
+  email         String @unique
+  password      String
+  pseudo        String @unique
+  licenceNumber String @unique
+  role          String @default("PLAYER")
+
+  // ✅ Compte validé par admin
+  isVerified    Boolean @default(false)
+
+  // ✅ Tokens validation admin
+  emailVerifications EmailVerification[] @relation("UserEmailVerifications")
+
+  // ✅ Tokens reset password
+  resetPasswordTokens ResetPasswordToken[]
+
+  // ✅ Inscriptions du joueur principal
+  registrationsAsPlayer  Registration[] @relation("PlayerOne")
+
+  // ✅ Inscriptions du partenaire
+  registrationsAsPartner Registration[] @relation("PlayerTwo")
+
+  // ✅ Tournois créés par un arbitre
+  tournaments Tournament[] @relation("OrganizerTournaments")
+}
+
+model Tournament {
+  id          Int       @id @default(autoincrement())
+  name        String
+  city        String
+  address     String?
+  category    String
+  date        DateTime
+  price       Float
+  level       String
+  maxTeams    Int
+  description String?   // 🆕 Ajouté ici
+  createdAt   DateTime  @default(now())
+
+  organizer   User @relation("OrganizerTournaments", fields: [organizerId], references: [id])
+  organizerId Int
+
+  registrations Registration[]
+}
+
+
+model Registration {
+  id Int @id @default(autoincrement())
+
+  // Joueur principal
+  user      User @relation("PlayerOne", fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+
+  // Partenaire
+  partner      User @relation("PlayerTwo", fields: [partnerId], references: [id], onDelete: Cascade)
+  partnerId    Int
+
+  // Tournoi concerné
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId Int
+
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
+
+model EmailVerification {
+  id        Int      @id @default(autoincrement())
+
+  // ✅ Relation User <—> EmailVerification
+  user      User     @relation("UserEmailVerifications", fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model ResetPasswordToken {
+  id        Int      @id @default(autoincrement())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  PLAYER
+  REFEREE
+}

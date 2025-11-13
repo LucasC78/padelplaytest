@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { Trophy, Calendar, MapPin, Users, Filter } from "lucide-react";
-import AppLayout from "../components/layout/AppLayout";
+import AppLayout from "@/app/components/layout/AppLayout";
 import { useRouter } from "next/navigation";
 
 interface Tournament {

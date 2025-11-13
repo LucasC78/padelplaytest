@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import AppLayout from "../components/layout/AppLayout";
+import AppLayout from "@/app/components/layout/AppLayout";
 
 export default function CreateTournamentPage() {
   const router = useRouter();
